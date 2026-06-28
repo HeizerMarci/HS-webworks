@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HS Webworks — Modern weboldalak magyar vállalkozásoknak</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<style>
+  :root{
+    --navy-deep:#07111F;
+    --navy-mid:#0D1C30;
+    --navy-card:#10213A;
+    --light-bg:#F7F9FC;
+    --light-card:#FFFFFF;
+    --electric:#3B82F6;
+    --electric-soft:#60A5FA;
+    --silver:#94A3B8;
+    --silver-light:#CBD5E1;
+    --line-dark:rgba(148,163,184,0.14);
+    --line-light:rgba(7,17,31,0.08);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Inter',sans-serif;
+    background:var(--light-bg);
+    color:#0A0F1A;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.font-display{font-family:'Manrope',sans-serif;}
+  a{text-decoration:none;}
+  .wrap{max-width:1180px;margin:0 auto;padding-left:24px;padding-right:24px;}
+  section{position:relative;}
+
+  /* ---------- focus ---------- */
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{
+    outline:2px solid var(--electric);
+    outline-offset:3px;
+    border-radius:6px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ---------- navbar ---------- */
+  #navbar{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(7,17,31,0.72);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid transparent;
+    transition:border-color .3s ease, background .3s ease;
+  }
+  #navbar.scrolled{ border-bottom-color:var(--line-dark); background:rgba(7,17,31,0.92); }
+  .nav-inner{display:flex; align-items:center; justify-content:space-between; height:72px;}
+  .logo{display:flex; align-items:center; gap:10px; color:#fff; font-weight:800; font-size:18px; letter-spacing:-0.01em;}
+  .logo-mark{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--electric),#1E3A8A);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff;}
+  .nav-links{display:flex; gap:36px; align-items:center;}
+  .nav-links a{color:var(--silver-light); font-size:14.5px; font-weight:500; transition:color .2s;}
+  .nav-links a:hover{color:#fff;}
+  .nav-cta{
+    background:var(--electric); color:#fff; padding:10px 20px; border-radius:8px;
+    font-size:14.5px; font-weight:600; transition:transform .2s, background .2s, box-shadow .2s;
+    box-shadow:0 0 0 0 rgba(59,130,246,0);
+  }
+  .nav-cta:hover{background:#2563EB; transform:translateY(-1px); box-shadow:0 8px 20px -6px rgba(59,130,246,0.5);}
+  .mobile-toggle{display:none; background:none; border:none; color:#fff; cursor:pointer;}
+  .mobile-menu{display:none; position:fixed; top:72px; left:0; right:0; background:rgba(7,17,31,0.98); backdrop-filter:blur(14px); border-bottom:1px solid var(--line-dark); z-index:99; padding:20px 24px 28px; flex-direction:column; gap:18px;}
+  .mobile-menu.open{display:flex;}
+  .mobile-menu a{color:var(--silver-light); font-size:16px; font-weight:500;}
+  .mobile-menu .nav-cta{align-self:flex-start; margin-top:6px;}
+
+  @media (max-width:900px){
+    .nav-links{display:none;}
+    .mobile-toggle{display:block;}
+  }
+
+  /* ---------- hero ---------- */
+  #hero{
+    background:
+      radial-gradient(circle at 18% 18%, rgba(59,130,246,0.16), transparent 42%),
+      radial-gradient(circle at 85% 75%, rgba(59,130,246,0.10), transparent 45%),
+      var(--navy-deep);
+    padding:168px 0 110px;
+    overflow:hidden;
+  }
+  .hero-grid{
+    position:absolute; inset:0; opacity:0.5;
+    background-image:linear-gradient(rgba(148,163,184,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,0.06) 1px, transparent 1px);
+    background-size:64px 64px;
+    mask-image:linear-gradient(to bottom, rgba(0,0,0,0.9), transparent 75%);
+  }
+  .hero-cols{display:grid; grid-template-columns:1.05fr 0.95fr; gap:64px; align-items:center; position:relative; z-index:1;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    color:var(--electric-soft); font-size:13px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase;
+    background:rgba(59,130,246,0.10); border:1px solid rgba(59,130,246,0.25); padding:7px 14px; border-radius:100px;
+    margin-bottom:28px;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:#34D399;box-shadow:0 0 0 3px rgba(52,211,153,0.2);}
+  .hero h1{
+    color:#fff; font-size:clamp(2.4rem, 4vw, 3.55rem); line-height:1.08; font-weight:800; letter-spacing:-0.025em; margin:0 0 24px;
+  }
+  .hero h1 .accent{color:var(--electric-soft);}
+  .hero p.lead{color:var(--silver-light); font-size:18px; line-height:1.7; max-width:520px; margin:0 0 38px;}
+  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn-primary{
+    background:linear-gradient(135deg,var(--electric),#1D4ED8); color:#fff; padding:15px 28px; border-radius:10px;
+    font-weight:700; font-size:15px; display:inline-flex; align-items:center; gap:8px;
+    transition:transform .2s, box-shadow .2s; box-shadow:0 12px 28px -10px rgba(59,130,246,0.55);
+  }
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 16px 34px -8px rgba(59,130,246,0.65);}
+  .btn-secondary{
+    background:transparent; color:#fff; padding:15px 26px; border-radius:10px; border:1px solid rgba(255,255,255,0.18);
+    font-weight:600; font-size:15px; display:inline-flex; align-items:center; gap:8px; transition:background .2s, border-color .2s, transform .2s;
+  }
+  .btn-secondary:hover{background:rgba(255,255,255,0.06); border-color:rgba(255,255,255,0.32); transform:translateY(-2px);}
+
+  /* browser mockup */
+  .mockup-wrap{position:relative; perspective:1200px;}
+  .browser-card{
+    background:linear-gradient(160deg, #16243C, #0C1A2D);
+    border:1px solid rgba(148,163,184,0.16);
+    border-radius:16px;
+    box-shadow:0 40px 90px -30px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,0.02) inset;
+    overflow:hidden;
+    animation:float 6s ease-in-out infinite;
+  }
+  @keyframes float{ 0%,100%{transform:translateY(0px) rotate(0.2deg);} 50%{transform:translateY(-12px) rotate(-0.2deg);} }
+  .browser-topbar{display:flex; align-items:center; gap:8px; padding:13px 16px; border-bottom:1px solid rgba(148,163,184,0.12); background:rgba(255,255,255,0.02);}
+  .browser-dot{width:9px;height:9px;border-radius:50%;}
+  .browser-url{
+    margin-left:8px; flex:1; background:rgba(255,255,255,0.05); border-radius:6px; padding:5px 12px;
+    font-size:11.5px; color:var(--silver); font-family:monospace;
+  }
+  .browser-body{padding:22px;}
+  .mock-nav{display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;}
+  .mock-pill{height:8px; border-radius:4px; background:rgba(148,163,184,0.22);}
+  .mock-hero-block{
+    height:96px; border-radius:10px; margin-bottom:14px;
+    background:linear-gradient(120deg, rgba(59,130,246,0.28), rgba(29,78,216,0.12));
+    border:1px solid rgba(59,130,246,0.2);
+    display:flex; align-items:center; padding:0 18px; gap:12px;
+  }
+  .mock-card-row{display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px;}
+  .mock-card{
+    background:rgba(255,255,255,0.035); border:1px solid rgba(148,163,184,0.12); border-radius:8px; padding:12px; height:64px;
+  }
+  .badge-float{
+    position:absolute; right:-18px; bottom:-22px;
+    background:var(--light-card); color:var(--navy-deep);
+    border-radius:12px; padding:12px 16px; box-shadow:0 18px 40px -12px rgba(0,0,0,0.45);
+    display:flex; align-items:center; gap:10px; font-size:13px; font-weight:700;
+    animation:float 6s ease-in-out infinite; animation-delay:-2s;
+  }
+  .badge-ring{
+    width:34px;height:34px;border-radius:50%;
+    background:conic-gradient(var(--electric) 0% 98%, rgba(59,130,246,0.15) 98% 100%);
+    display:flex;align-items:center;justify-content:center; font-size:10.5px; color:#fff; position:relative;
+  }
+  .badge-ring::after{content:'';position:absolute; inset:3px; background:var(--navy-deep); border-radius:50%;}
+  .badge-ring span{position:relative; z-index:1; color:#fff;}
+
+  @media (max-width:980px){
+    .hero-cols{grid-template-columns:1fr; gap:56px;}
+    .hero p.lead{max-width:100%;}
+    .badge-float{right:8px;}
+  }
+
+  /* ---------- trust bar ---------- */
+  #trust{background:#0B1726; padding:36px 0; border-bottom:1px solid var(--line-dark); border-top:1px solid var(--line-dark);}
+  .trust-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:28px;}
+  .trust-item{display:flex; align-items:center; gap:12px; color:var(--silver-light);}
+  .trust-item i{color:var(--electric-soft); flex-shrink:0;}
+  .trust-item span{font-size:14.5px; font-weight:600;}
+  @media (max-width:900px){ .trust-grid{grid-template-columns:1fr 1fr; row-gap:22px;} }
+
+  /* ---------- section labels ---------- */
+  .section-pad{padding:104px 0;}
+  .eyebrow-light{
+    color:var(--electric); font-size:13px; font-weight:700; letter-spacing:0.07em; text-transform:uppercase; margin-bottom:14px; display:block;
+  }
+  .section-title{font-size:clamp(1.8rem,3vw,2.5rem); font-weight:800; letter-spacing:-0.02em; color:var(--navy-deep); margin:0 0 18px;}
+  .section-title.on-dark{color:#fff;}
+  .section-sub{color:#475569; font-size:16.5px; line-height:1.7; max-width:580px;}
+  .section-sub.on-dark{color:var(--silver-light);}
+
+  /* ---------- about ---------- */
+  #about{background:var(--light-bg);}
+  .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start;}
+  .about-grid p{color:#3F4C5E; font-size:16.5px; line-height:1.8; margin-bottom:0;}
+  .team-cards{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
+  .team-card{
+    background:var(--light-card); border:1px solid var(--line-light); border-radius:16px; padding:18px 18px 24px;
+    text-align:center; transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .team-card:hover{transform:translateY(-5px); box-shadow:0 20px 40px -16px rgba(7,17,31,0.16);}
+  .avatar{
+    width:100%; aspect-ratio:4/5; border-radius:12px; margin:0 0 16px;
+    background:linear-gradient(150deg, #14275A, #0B1A33);
+    display:flex; align-items:center; justify-content:center;
+    position:relative; overflow:hidden;
+  }
+  .avatar img{width:100%; height:100%; object-fit:cover; display:block;}
+  .avatar .avatar-placeholder{
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; width:100%; height:100%;
+  }
+  .avatar .avatar-placeholder i{color:rgba(255,255,255,0.28); width:42px; height:42px;}
+  .avatar .avatar-initials{
+    font-family:'Manrope',sans-serif; font-weight:800; font-size:15px; color:rgba(255,255,255,0.55);
+    letter-spacing:0.04em;
+  }
+  .team-name{font-family:'Manrope',sans-serif; font-weight:700; font-size:16px; color:var(--navy-deep); margin-bottom:4px;}
+  .team-role{font-size:13px; color:var(--electric); font-weight:600;}
+  @media (max-width:900px){ .about-grid{grid-template-columns:1fr;} }
+  @media (max-width:520px){ .team-cards{grid-template-columns:1fr; max-width:280px; margin:0 auto;} }
+
+  /* ---------- services ---------- */
+  #services{background:var(--navy-deep);
+    background:radial-gradient(circle at 80% 0%, rgba(59,130,246,0.10), transparent 50%), var(--navy-deep);
+  }
+  .services-head{display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:48px; flex-wrap:wrap; gap:20px;}
+  .service-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:20px;}
+  .service-card{
+    background:var(--navy-card); border:1px solid var(--line-dark); border-radius:16px; padding:30px 24px;
+    transition:transform .25s ease, border-color .25s ease, background .25s ease;
+  }
+  .service-card:hover{transform:translateY(-6px); border-color:rgba(59,130,246,0.4); background:#13284A;}
+  .service-icon{
+    width:46px; height:46px; border-radius:11px; background:rgba(59,130,246,0.14); border:1px solid rgba(59,130,246,0.3);
+    display:flex; align-items:center; justify-content:center; margin-bottom:20px; color:var(--electric-soft);
+  }
+  .service-card h3{font-size:16.5px; color:#fff; margin:0 0 10px; font-weight:700;}
+  .service-card p{font-size:14px; color:var(--silver); line-height:1.65; margin:0;}
+  @media (max-width:980px){ .service-grid{grid-template-columns:1fr 1fr;} }
+  @media (max-width:560px){ .service-grid{grid-template-columns:1fr;} }
+
+  /* ---------- portfolio ---------- */
+  #portfolio{background:var(--light-bg);}
+  .portfolio-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:20px;}
+  .pf-card{background:var(--light-card); border:1px solid var(--line-light); border-radius:16px; overflow:hidden; transition:transform .25s, box-shadow .25s;}
+  .pf-card:hover{transform:translateY(-6px); box-shadow:0 24px 44px -18px rgba(7,17,31,0.18);}
+  .pf-thumb{height:140px; position:relative; display:flex; align-items:center; justify-content:center; overflow:hidden;}
+  .pf-thumb i{color:rgba(255,255,255,0.85); width:34px; height:34px;}
+  .pf-thumb::after{content:''; position:absolute; inset:0; background:linear-gradient(160deg, rgba(255,255,255,0.08), transparent 60%);}
+  .pf-body{padding:20px;}
+  .pf-cat{font-size:11.5px; font-weight:700; color:var(--electric); text-transform:uppercase; letter-spacing:0.05em;}
+  .pf-title{font-family:'Manrope',sans-serif; font-weight:700; font-size:16px; color:var(--navy-deep); margin:8px 0 8px;}
+  .pf-desc{font-size:13.5px; color:#64748B; line-height:1.6; margin:0 0 16px;}
+  .pf-link{font-size:13.5px; font-weight:700; color:var(--navy-deep); display:inline-flex; align-items:center; gap:6px; transition:gap .2s, color .2s;}
+  .pf-link:hover{color:var(--electric); gap:9px;}
+  @media (max-width:980px){ .portfolio-grid{grid-template-columns:1fr 1fr;} }
+  @media (max-width:560px){ .portfolio-grid{grid-template-columns:1fr;} }
+
+  /* ---------- testimonials ---------- */
+  #testimonials{background:#0B1726;}
+  .test-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  .test-card{background:var(--navy-card); border:1px solid var(--line-dark); border-radius:16px; padding:30px; transition:transform .25s;}
+  .test-card:hover{transform:translateY(-4px);}
+  .stars{display:flex; gap:3px; margin-bottom:18px; color:#FBBF24;}
+  .stars i{width:15px; height:15px;}
+  .test-quote{color:var(--silver-light); font-size:15px; line-height:1.7; margin:0 0 22px;}
+  .test-person{display:flex; align-items:center; gap:12px;}
+  .test-avatar{width:38px;height:38px;border-radius:50%; background:linear-gradient(140deg,var(--electric),#14275A); display:flex;align-items:center;justify-content:center; font-size:12px; font-weight:700; color:#fff;}
+  .test-name{font-size:14px; font-weight:700; color:#fff;}
+  .test-role{font-size:12.5px; color:var(--silver);}
+  @media (max-width:900px){ .test-grid{grid-template-columns:1fr;} }
+
+  /* ---------- process ---------- */
+  #process{background:var(--light-bg);}
+  .process-row{display:grid; grid-template-columns:repeat(4,1fr); gap:0; position:relative; margin-top:50px;}
+  .process-row::before{
+    content:''; position:absolute; top:23px; left:0; right:0; height:1px; background:repeating-linear-gradient(to right, var(--silver-light) 0 8px, transparent 8px 16px);
+  }
+  .process-step{position:relative; padding-right:20px;}
+  .step-num{
+    width:46px; height:46px; border-radius:50%; background:var(--navy-deep); color:var(--electric-soft);
+    display:flex; align-items:center; justify-content:center; font-weight:800; font-size:15px; margin-bottom:22px; position:relative; z-index:1;
+    border:3px solid var(--light-bg);
+    box-shadow:0 0 0 1px rgba(7,17,31,0.08);
+  }
+  .step-title{font-family:'Manrope',sans-serif; font-weight:700; font-size:15.5px; color:var(--navy-deep); margin:0 0 8px;}
+  .step-desc{font-size:13.5px; color:#64748B; line-height:1.6; margin:0;}
+  @media (max-width:900px){
+    .process-row{grid-template-columns:1fr; gap:36px;}
+    .process-row::before{display:none;}
+  }
+
+  /* ---------- pricing ---------- */
+  #pricing{background:var(--navy-deep);}
+  .price-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px; align-items:stretch;}
+  .price-card{
+    background:var(--navy-card); border:1px solid var(--line-dark); border-radius:18px; padding:34px 28px;
+    display:flex; flex-direction:column; transition:transform .25s, border-color .25s;
+  }
+  .price-card:hover{transform:translateY(-6px);}
+  .price-card.featured{
+    border-color:rgba(59,130,246,0.55);
+    background:linear-gradient(165deg, #14274A, #0F2038);
+    box-shadow:0 30px 60px -24px rgba(59,130,246,0.35);
+  }
+  .price-tag{display:inline-block; font-size:11.5px; font-weight:800; letter-spacing:0.05em; text-transform:uppercase; color:#fff; background:var(--electric); padding:5px 12px; border-radius:100px; margin-bottom:18px; width:fit-content;}
+  .price-card h3{font-size:21px; color:#fff; font-weight:800; margin:0 0 8px;}
+  .price-note{color:var(--silver); font-size:13.5px; margin:0 0 26px;}
+  .price-list{list-style:none; margin:0 0 30px; padding:0; display:flex; flex-direction:column; gap:13px; flex:1;}
+  .price-list li{display:flex; align-items:flex-start; gap:10px; font-size:14.5px; color:var(--silver-light);}
+  .price-list i{color:var(--electric-soft); width:17px; height:17px; margin-top:1px; flex-shrink:0;}
+  .price-cta{
+    text-align:center; padding:13px; border-radius:10px; font-weight:700; font-size:14.5px; transition:transform .2s, background .2s;
+    border:1px solid rgba(255,255,255,0.18); color:#fff;
+  }
+  .price-cta:hover{transform:translateY(-2px); background:rgba(255,255,255,0.06);}
+  .price-cta.solid{background:var(--electric); border-color:transparent;}
+  .price-cta.solid:hover{background:#2563EB;}
+  @media (max-width:980px){ .price-grid{grid-template-columns:1fr; max-width:420px; margin:0 auto;} }
+
+  /* ---------- final cta ---------- */
+  #final-cta{
+    background:linear-gradient(155deg, #0A1A2E, var(--navy-deep));
+    text-align:center; padding:110px 0;
+    position:relative; overflow:hidden;
+  }
+  #final-cta::before{
+    content:''; position:absolute; width:600px; height:600px; border-radius:50%;
+    background:radial-gradient(circle, rgba(59,130,246,0.20), transparent 70%);
+    top:-220px; left:50%; transform:translateX(-50%);
+  }
+  #final-cta h2{position:relative; z-index:1; color:#fff; font-size:clamp(1.9rem,3.4vw,2.7rem); font-weight:800; letter-spacing:-0.02em; max-width:680px; margin:0 auto 18px;}
+  #final-cta p{position:relative; z-index:1; color:var(--silver-light); font-size:16.5px; max-width:520px; margin:0 auto 36px; line-height:1.7;}
+  #final-cta .btn-primary{position:relative; z-index:1; padding:17px 34px; font-size:15.5px;}
+
+  /* ---------- contact ---------- */
+  #contact{background:var(--light-bg);}
+  .contact-grid{display:grid; grid-template-columns:1.2fr 0.8fr; gap:56px;}
+  .form-card{background:var(--light-card); border:1px solid var(--line-light); border-radius:18px; padding:38px; box-shadow:0 30px 60px -30px rgba(7,17,31,0.12);}
+  .form-row{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px;}
+  .form-group{display:flex; flex-direction:column; gap:7px; margin-bottom:16px;}
+  .form-group label{font-size:13.5px; font-weight:600; color:var(--navy-deep);}
+  .form-group input, .form-group select, .form-group textarea{
+    border:1px solid #DCE3EC; border-radius:9px; padding:12px 14px; font-size:14.5px; font-family:'Inter',sans-serif;
+    background:#FBFCFE; transition:border-color .2s, box-shadow .2s; color:#0A0F1A;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus{
+    border-color:var(--electric); outline:none; box-shadow:0 0 0 3px rgba(59,130,246,0.14);
+  }
+  .form-error{font-size:12.5px; color:#DC2626; min-height:16px; margin-top:-2px;}
+  .submit-btn{
+    width:100%; background:linear-gradient(135deg,var(--electric),#1D4ED8); color:#fff; padding:14px; border:none; border-radius:10px;
+    font-weight:700; font-size:15px; cursor:pointer; transition:transform .2s, box-shadow .2s; box-shadow:0 14px 28px -12px rgba(59,130,246,0.5);
+    display:flex; align-items:center; justify-content:center; gap:8px;
+  }
+  .submit-btn:hover{transform:translateY(-2px);}
+  .submit-btn:disabled{opacity:0.7; cursor:default; transform:none;}
+  .form-success{
+    display:none; align-items:center; gap:10px; background:#ECFDF5; border:1px solid #A7F3D0; color:#047857;
+    padding:13px 16px; border-radius:10px; font-size:14px; font-weight:600; margin-bottom:18px;
+  }
+  .form-success.show{display:flex;}
+  .contact-info{display:flex; flex-direction:column; gap:22px;}
+  .info-item{display:flex; gap:16px; align-items:flex-start;}
+  .info-icon{
+    width:44px; height:44px; border-radius:11px; background:var(--navy-deep); display:flex; align-items:center; justify-content:center;
+    color:var(--electric-soft); flex-shrink:0;
+  }
+  .info-label{font-size:12.5px; color:#64748B; font-weight:600; margin-bottom:3px; text-transform:uppercase; letter-spacing:0.04em;}
+  .info-value{font-size:15.5px; color:var(--navy-deep); font-weight:600;}
+  @media (max-width:900px){ .contact-grid{grid-template-columns:1fr; gap:40px;} .form-row{grid-template-columns:1fr;} }
+
+  /* ---------- footer ---------- */
+  footer{background:#060D17; padding:56px 0 28px; border-top:1px solid var(--line-dark);}
+  .footer-top{display:flex; justify-content:space-between; gap:40px; flex-wrap:wrap; margin-bottom:40px;}
+  .footer-desc{color:var(--silver); font-size:14px; max-width:300px; line-height:1.7; margin-top:14px;}
+  .footer-nav{display:flex; gap:32px; flex-wrap:wrap;}
+  .footer-nav a{color:var(--silver-light); font-size:14px; font-weight:500; transition:color .2s;}
+  .footer-nav a:hover{color:#fff;}
+  .footer-bottom{border-top:1px solid var(--line-dark); padding-top:24px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;}
+  .footer-bottom span{color:#64748B; font-size:13px;}
+
+  /* ---------- reveal animation ---------- */
+  .reveal{opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav id="navbar">
+  <div class="wrap nav-inner">
+    <a href="#hero" class="logo">
+      <span class="logo-mark">HS</span>
+      HS Webworks
+    </a>
+    <div class="nav-links">
+      <a href="#about">Rólunk</a>
+      <a href="#services">Szolgáltatások</a>
+      <a href="#portfolio">Portfólió</a>
+      <a href="#testimonials">Referenciák</a>
+      <a href="#contact">Kapcsolat</a>
+      <a href="#contact" class="nav-cta">Ingyenes konzultáció</a>
+    </div>
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Menü megnyitása" aria-expanded="false">
+      <i data-lucide="menu" id="menuIcon"></i>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about">Rólunk</a>
+  <a href="#services">Szolgáltatások</a>
+  <a href="#portfolio">Portfólió</a>
+  <a href="#testimonials">Referenciák</a>
+  <a href="#contact">Kapcsolat</a>
+  <a href="#contact" class="nav-cta">Ingyenes konzultáció</a>
+</div>
+
+<!-- ================= HERO ================= -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="wrap hero-cols">
+    <div>
+      <span class="eyebrow"><span class="dot"></span> Webfejlesztés magyar KKV-knak</span>
+      <h1 style="color: #fff;">Modern weboldalak<br>magyar <span class="accent">vállalkozásoknak</span> — elérhető áron.</h1>
+      <p class="lead" style="color: #ffffff78;">Segítünk, hogy vállalkozásod profi online megjelenést kapjon: gyors, mobilbarát, keresőbarát és könnyen kezelhető weboldalakkal.</p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn-primary">Ingyenes konzultáció <i data-lucide="arrow-right" style="width:17px;height:17px;"></i></a>
+        <a href="#services" class="btn-secondary">Megnézem a szolgáltatásokat</a>
+      </div>
+    </div>
+    <div class="mockup-wrap reveal">
+      <div class="browser-card">
+        <div class="browser-topbar">
+          <div class="browser-dot" style="background:#FF5F57;"></div>
+          <div class="browser-dot" style="background:#FEBC2E;"></div>
+          <div class="browser-dot" style="background:#28C840;"></div>
+          <div class="browser-url">hswebworks.hu</div>
+        </div>
+        <div class="browser-body">
+          <div class="mock-nav">
+            <div class="mock-pill" style="width:64px;"></div>
+            <div style="display:flex; gap:8px;">
+              <div class="mock-pill" style="width:34px;"></div>
+              <div class="mock-pill" style="width:34px;"></div>
+              <div class="mock-pill" style="width:34px;"></div>
+            </div>
+          </div>
+          <div class="mock-hero-block">
+            <div style="flex:1; display:flex; flex-direction:column; gap:7px;">
+              <div class="mock-pill" style="width:70%; background:rgba(255,255,255,0.35);"></div>
+              <div class="mock-pill" style="width:48%;"></div>
+            </div>
+            <div style="width:54px; height:30px; border-radius:6px; background:var(--electric); flex-shrink:0;"></div>
+          </div>
+          <div class="mock-card-row">
+            <div class="mock-card"></div>
+            <div class="mock-card"></div>
+            <div class="mock-card"></div>
+          </div>
+        </div>
+      </div>
+      <div class="badge-float">
+        <div class="badge-ring"><span>98</span></div>
+        Teljesítmény pontszám
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TRUST BAR ================= -->
+<section id="trust">
+  <div class="wrap trust-grid">
+    <div class="trust-item"><i data-lucide="zap"></i><span>Gyors kivitelezés</span></div>
+    <div class="trust-item"><i data-lucide="smartphone"></i><span>Mobilbarát design</span></div>
+    <div class="trust-item"><i data-lucide="piggy-bank"></i><span>KKV-barát árak</span></div>
+    <div class="trust-item"><i data-lucide="message-circle"></i><span>Magyar nyelvű támogatás</span></div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about" class="section-pad">
+  <div class="wrap about-grid">
+    <div class="reveal">
+      <span class="eyebrow-light">Rólunk</span>
+      <h2 class="section-title">Rólunk</h2>
+      <p>A HS Webworks célja, hogy a magyar kisvállalkozások is modern, profi és megbízható online jelenléthez jussanak anélkül, hogy ügynökségi árakat kellene fizetniük. Letisztult, gyors és üzleti célokra optimalizált weboldalakat készítünk, amelyek nemcsak jól néznek ki, hanem segítenek ügyfeleket szerezni.</p>
+    </div>
+    <div class="team-cards reveal">
+      <div class="team-card">
+        <div class="avatar">
+          <img src="./kepek/Marci_profil.png" alt="Heizer Marcell">
+        </div>
+        <div class="team-name">Heizer Marcell</div>
+        <div class="team-role">Alapító &amp; fejlesztő</div>
+      </div>
+      <div class="team-card">
+        <div class="avatar">
+          <img src="./kepek/Akos_profil.png" alt="Szalay Ákos">
+        </div>
+        <div class="team-name">Szalay Ákos</div>
+        <div class="team-role">Alapító &amp; designer</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section id="services" class="section-pad">
+  <div class="wrap">
+    <div class="services-head reveal">
+      <div>
+        <span class="eyebrow-light">Mivel segítünk</span>
+        <h2 class="section-title on-dark">Szolgáltatásaink</h2>
+      </div>
+      <p class="section-sub on-dark">A bemutatkozó oldaltól a teljes céges weboldalig — minden, amire egy KKV-nak szüksége van az online jelenléthez.</p>
+    </div>
+    <div class="service-grid">
+      <div class="service-card reveal">
+        <div class="service-icon"><i data-lucide="layout-template"></i></div>
+        <h3>Bemutatkozó weboldal készítés</h3>
+        <p>Ideális szolgáltatóknak, szakembereknek és kisvállalkozásoknak, akik profi online jelenlétet szeretnének.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><i data-lucide="refresh-cw"></i></div>
+        <h3>Céges weboldal újratervezés</h3>
+        <p>Elavult weboldaladból modern, gyors és bizalomépítő felületet készítünk.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><i data-lucide="rocket"></i></div>
+        <h3>Landing page készítés</h3>
+        <p>Kampányokhoz, hirdetésekhez és ajánlatokhoz konverzióra optimalizált oldalakat készítünk.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><i data-lucide="wrench"></i></div>
+        <h3>Karbantartás és támogatás</h3>
+        <p>Segítünk az oldal frissítésében, technikai beállításokban és kisebb módosításokban.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PORTFOLIO ================= -->
+<section id="portfolio" class="section-pad">
+  <div class="wrap">
+    <div class="reveal" style="margin-bottom:48px;">
+      <span class="eyebrow-light">Munkáink</span>
+      <h2 class="section-title">Portfólió</h2>
+      <p class="section-sub">Néhány demo projekt, amely megmutatja, milyen weboldalakat készítünk különböző iparágaknak.</p>
+    </div>
+    <div class="portfolio-grid">
+      <div class="pf-card reveal">
+        <div class="pf-thumb" style="background:linear-gradient(135deg,#7C2D12,#C2410C);"><i data-lucide="utensils-crossed"></i></div>
+        <div class="pf-body">
+          <span class="pf-cat">Étterem</span>
+          <h3 class="pf-title">Bistro 12 weboldal</h3>
+          <p class="pf-desc">Étlap, asztalfoglalás és galéria egy hangulatos belvárosi étterem számára.</p>
+          <a href="#" class="pf-link">Megnézem <i data-lucide="arrow-right" style="width:14px;height:14px;"></i></a>
+        </div>
+      </div>
+      <div class="pf-card reveal">
+        <div class="pf-thumb" style="background:linear-gradient(135deg,#0E7490,#155E75);"><i data-lucide="wrench"></i></div>
+        <div class="pf-body">
+          <span class="pf-cat">Helyi szolgáltató</span>
+          <h3 class="pf-title">FixPont szerviz</h3>
+          <p class="pf-desc">Szolgáltatás-bemutató és online időpontfoglalás egy háztartási gépszerviznek.</p>
+          <a href="#" class="pf-link">Megnézem <i data-lucide="arrow-right" style="width:14px;height:14px;"></i></a>
+        </div>
+      </div>
+      <div class="pf-card reveal">
+        <div class="pf-thumb" style="background:linear-gradient(135deg,#1E3A8A,#3B82F6);"><i data-lucide="flag"></i></div>
+        <div class="pf-body">
+          <span class="pf-cat">Szabadidő</span>
+          <h3 class="pf-title">SpeedTrack gokart</h3>
+          <p class="pf-desc">Élménycentrikus oldal jegyfoglalással egy szabadidős gokart-vállalkozásnak.</p>
+          <a href="#" class="pf-link">Megnézem <i data-lucide="arrow-right" style="width:14px;height:14px;"></i></a>
+        </div>
+      </div>
+      <div class="pf-card reveal">
+        <div class="pf-thumb" style="background:linear-gradient(135deg,#334155,#0F172A);"><i data-lucide="briefcase"></i></div>
+        <div class="pf-body">
+          <span class="pf-cat">Tanácsadás</span>
+          <h3 class="pf-title">ClearPath consulting</h3>
+          <p class="pf-desc">Megbízható, letisztult arculat egy üzleti tanácsadó cég számára.</p>
+          <a href="#" class="pf-link">Megnézem <i data-lucide="arrow-right" style="width:14px;height:14px;"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section id="testimonials" class="section-pad">
+  <div class="wrap">
+    <div class="reveal" style="margin-bottom:48px;">
+      <span class="eyebrow-light">Vélemények</span>
+      <h2 class="section-title on-dark">Mit mondanak ügyfeleink?</h2>
+    </div>
+    <div class="test-grid">
+      <div class="test-card reveal">
+        <div class="stars">
+          <i data-lucide="star" style="fill:#FBBF24;"></i><i data-lucide="star" style="fill:#FBBF24;"></i><i data-lucide="star" style="fill:#FBBF24;"></i><i data-lucide="star" style="fill:#FBBF24;"></i><i data-lucide="star" style="fill:#FBBF24;"></i>
+        </div>
+        <p class="test-quote">"Végre lett egy olyan weboldalunk, amit büszkén küldünk el az ügyfeleinknek."</p>
+        <div class="test-person">
+          <div class="test-avatar">KP</div>
+          <div>
+            <div class="test-name">Kovács Péter</div>
+            <div class="test-role">Helyi vállalkozó</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card reveal">
+        <div class="stars">
+          <i data-lucide="star" style="fill:#FBBF24;"></i><i data-lucide="star" style="fill:#FBBF24;"></i><i data-lucide="star" style="fill:#FBBF24;"></i><i data-lucide="star" style="fill:#FBBF24;"></i><i data-lucide="star" style="fill:#FBBF24;"></i>
+        </div>
+        <p class="test-quote">"Gyors, korrekt és érthető folyamat volt. Pont erre volt szükségünk."</p>
+        <div class="test-person">
+          <div class="test-avatar">NA</div>
+          <div>
+            <div class="test-name">Nagy Anna</div>
+            <div class="test-role">Szépségszalon tulajdonos</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card reveal">
+        <div class="stars">
+          <i data-lucide="star" style="fill:#FBBF24;"></i><i data-lucide="star" style="fill:#FBBF24;"></i><i data-lucide="star" style="fill:#FBBF24;"></i><i data-lucide="star" style="fill:#FBBF24;"></i><i data-lucide="star" style="fill:#FBBF24;"></i>
+        </div>
+        <p class="test-quote">"Modern lett az oldalunk, és sokkal több megkeresés érkezik azóta."</p>
+        <div class="test-person">
+          <div class="test-avatar">TG</div>
+          <div>
+            <div class="test-name">Tóth Gábor</div>
+            <div class="test-role">Szolgáltató cég vezetője</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section id="process" class="section-pad">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow-light">Folyamat</span>
+      <h2 class="section-title">Hogyan dolgozunk?</h2>
+      <p class="section-sub">Négy egyszerű lépésben jutunk el az első beszélgetéstől a kész weboldalig.</p>
+    </div>
+    <div class="process-row reveal">
+      <div class="process-step">
+        <div class="step-num">1</div>
+        <h3 class="step-title">Ingyenes konzultáció</h3>
+        <p class="step-desc">Átbeszéljük az igényeidet és a célokat, amiket a weboldallal el szeretnél érni.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">2</div>
+        <h3 class="step-title">Design és struktúra megtervezése</h3>
+        <p class="step-desc">Elkészítjük a weboldal felépítését és vizuális koncepcióját.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">3</div>
+        <h3 class="step-title">Weboldal elkészítése</h3>
+        <p class="step-desc">Megépítjük a végleges, mobilbarát és gyors weboldalt.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">4</div>
+        <h3 class="step-title">Átadás és támogatás</h3>
+        <p class="step-desc">Átadjuk az oldalt, és igény esetén folyamatos támogatást biztosítunk.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRICING ================= -->
+<section id="pricing" class="section-pad">
+  <div class="wrap">
+    <div class="reveal" style="margin-bottom:48px; text-align:center;">
+      <span class="eyebrow-light">Csomagok</span>
+      <h2 class="section-title on-dark">Elérhető árú weboldalak KKV-knak</h2>
+    </div>
+    <div class="price-grid">
+      <div class="price-card reveal">
+        <span class="price-tag" style="background:var(--silver); color:#0A0F1A;">Alap</span>
+        <h3>Alap weboldal</h3>
+        <p class="price-note">Egyedi ajánlat alapján</p>
+        <ul class="price-list">
+          <li><i data-lucide="check"></i> Bemutatkozó oldal</li>
+          <li><i data-lucide="check"></i> Mobilbarát design</li>
+          <li><i data-lucide="check"></i> Kapcsolati űrlap</li>
+          <li><i data-lucide="check"></i> Alap SEO</li>
+        </ul>
+        <a href="#contact" class="price-cta">Ajánlatot kérek</a>
+      </div>
+      <div class="price-card featured reveal">
+        <span class="price-tag">Legnépszerűbb</span>
+        <h3>Céges weboldal</h3>
+        <p class="price-note">Egyedi ajánlat alapján</p>
+        <ul class="price-list">
+          <li><i data-lucide="check"></i> Több aloldal</li>
+          <li><i data-lucide="check"></i> Szolgáltatások bemutatása</li>
+          <li><i data-lucide="check"></i> Referenciák</li>
+          <li><i data-lucide="check"></i> Gyors betöltés</li>
+          <li><i data-lucide="check"></i> Keresőbarát felépítés</li>
+        </ul>
+        <a href="#contact" class="price-cta solid">Ez érdekel</a>
+      </div>
+      <div class="price-card reveal">
+        <span class="price-tag" style="background:var(--silver); color:#0A0F1A;">Prémium</span>
+        <h3>Prémium csomag</h3>
+        <p class="price-note">Egyedi ajánlat alapján</p>
+        <ul class="price-list">
+          <li><i data-lucide="check"></i> Egyedi design</li>
+          <li><i data-lucide="check"></i> Landing page</li>
+          <li><i data-lucide="check"></i> Tartalmi struktúra</li>
+          <li><i data-lucide="check"></i> Karbantartási lehetőség</li>
+        </ul>
+        <a href="#contact" class="price-cta">Konzultációt kérek</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FINAL CTA ================= -->
+<section id="final-cta">
+  <div class="wrap">
+    <h2>Legyen végre egy weboldalad, ami profi benyomást kelt.</h2>
+    <p>Kérj ingyenes konzultációt, és megnézzük, milyen weboldal segítené legjobban a vállalkozásodat.</p>
+    <a href="#contact" class="btn-primary">Ingyenes konzultációt kérek <i data-lucide="arrow-right" style="width:17px;height:17px;"></i></a>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="section-pad">
+  <div class="wrap">
+    <div class="reveal" style="margin-bottom:48px;">
+      <span class="eyebrow-light">Kapcsolat</span>
+      <h2 class="section-title">Kérj ingyenes ajánlatot</h2>
+      <p class="section-sub">Töltsd ki az alábbi űrlapot, és 1 munkanapon belül felvesszük veled a kapcsolatot.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="form-card reveal">
+        <div class="form-success" id="formSuccess">
+          <i data-lucide="check-circle-2"></i> Köszönjük! Üzenetedet megkaptuk, hamarosan jelentkezünk.
+        </div>
+        <form id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Név</label>
+              <input type="text" id="name" name="name" placeholder="Teljes neved">
+              <div class="form-error" id="err-name"></div>
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="email@cegem.hu">
+              <div class="form-error" id="err-email"></div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="company">Cégnév</label>
+              <input type="text" id="company" name="company" placeholder="Vállalkozásod neve">
+              <div class="form-error" id="err-company"></div>
+            </div>
+            <div class="form-group">
+              <label for="type">Milyen weboldalt szeretnél?</label>
+              <select id="type" name="type">
+                <option value="">Válassz egy opciót</option>
+                <option>Bemutatkozó weboldal</option>
+                <option>Céges weboldal</option>
+                <option>Landing page</option>
+                <option>Még nem tudom</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="message">Üzenet</label>
+            <textarea id="message" name="message" rows="4" placeholder="Mesélj röviden a vállalkozásodról és az elképzeléseidről..."></textarea>
+            <div class="form-error" id="err-message"></div>
+          </div>
+          <button type="submit" class="submit-btn" id="submitBtn">
+            Küldés <i data-lucide="send" style="width:16px;height:16px;"></i>
+          </button>
+        </form>
+      </div>
+      <div class="contact-info reveal">
+        <div class="info-item">
+          <div class="info-icon"><i data-lucide="mail"></i></div>
+          <div>
+            <div class="info-label">Email</div>
+            <div class="info-value">hello@hswebworks.hu</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon"><i data-lucide="phone"></i></div>
+          <div>
+            <div class="info-label">Telefon</div>
+            <div class="info-value">+36 30 000 0000</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon"><i data-lucide="map-pin"></i></div>
+          <div>
+            <div class="info-label">Helyszín</div>
+            <div class="info-value">Magyarország / online együttműködés</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <div class="logo">
+          <span class="logo-mark">HS</span>
+          HS Webworks
+        </div>
+        <p class="footer-desc">Modern, megbízható weboldalak magyar kis- és középvállalkozásoknak — elérhető áron.</p>
+      </div>
+      <nav class="footer-nav">
+        <a href="#about">Rólunk</a>
+        <a href="#services">Szolgáltatások</a>
+        <a href="#portfolio">Portfólió</a>
+        <a href="#testimonials">Referenciák</a>
+        <a href="#contact">Kapcsolat</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 HS Webworks. Minden jog fenntartva.</span>
+      <span>Készítette: HS Webworks</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  lucide.createIcons();
+
+  // navbar scroll state
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 12);
+  });
+
+  // mobile menu
+  const mobileToggle = document.getElementById('mobileToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const menuIcon = document.getElementById('menuIcon');
+  mobileToggle.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    mobileToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    menuIcon.setAttribute('data-lucide', isOpen ? 'x' : 'menu');
+    lucide.createIcons();
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    mobileMenu.classList.remove('open');
+    mobileToggle.setAttribute('aria-expanded', 'false');
+    menuIcon.setAttribute('data-lucide', 'menu');
+    lucide.createIcons();
+  }));
+
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+
+  // contact form validation (demo only — no backend)
+  const form = document.getElementById('contactForm');
+  const submitBtn = document.getElementById('submitBtn');
+  const successBox = document.getElementById('formSuccess');
+
+  function setError(id, msg) {
+    document.getElementById('err-' + id).textContent = msg || '';
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    let valid = true;
+
+    const name = form.name.value.trim();
+    const email = form.email.value.trim();
+    const company = form.company.value.trim();
+    const message = form.message.value.trim();
+
+    if (!name) { setError('name', 'Add meg a neved.'); valid = false; } else setError('name', '');
+    if (!email) { setError('email', 'Add meg az email címed.'); valid = false; }
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setError('email', 'Érvényes email címet adj meg.'); valid = false; }
+    else setError('email', '');
+    if (!company) { setError('company', 'Add meg a céged nevét.'); valid = false; } else setError('company', '');
+    if (!message) { setError('message', 'Írj néhány mondatot az elképzeléseidről.'); valid = false; } else setError('message', '');
+
+    if (!valid) return;
+
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = 'Küldés...';
+    setTimeout(() => {
+      successBox.classList.add('show');
+      form.reset();
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = 'Küldés <i data-lucide="send" style="width:16px;height:16px;"></i>';
+      lucide.createIcons();
+      successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 700);
+  });
+</script>
+
+</body>
+</html>
