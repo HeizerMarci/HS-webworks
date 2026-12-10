@@ -1,0 +1,360 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Cégnév rendszerek</title>
+<meta name="claude:search" content="Magyar nyelvű bemutatkozó oldal egyedi üzleti rendszereket építő csapatnak: leltár és raktár, CRM ügyfél-adatbázis, rendelések, riportok kisvállalkozásoknak. Mérnöki, letisztult kinézet, lépések, GYIK és kapcsolat. Landing page, szolgáltató cég weboldal.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Elrendezés: világos, rajzlap-szerű alap finom rácsmintával, lekerekített szekciók; egyetlen kiemelt blokk (az AI-használat őszinte magyarázata). */
+:root {
+  --bg: #f3f6f8;
+  --card: #ffffff;
+  --line: #dbe3e9;
+  --ink: #0f1b26;
+  --muted: #566774;
+  --accent: #0f5fb8;
+  --accent-ink: #ffffff;
+  --accent-soft: #e4effb;
+  --grid: rgba(15, 95, 184, 0.06);
+  --ok: #1f7a4d;
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --gx: max(16px, env(safe-area-inset-left, 0px));
+  --gr: max(16px, env(safe-area-inset-right, 0px));
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b141c; --card: #121e29; --line: #23343f; --ink: #e8f0f6; --muted: #93a6b4;
+    --accent: #5aa2f0; --accent-ink: #07131f; --accent-soft: #14304a; --grid: rgba(90, 162, 240, 0.07); --ok: #5bc48e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b141c; --card: #121e29; --line: #23343f; --ink: #e8f0f6; --muted: #93a6b4;
+  --accent: #5aa2f0; --accent-ink: #07131f; --accent-soft: #14304a; --grid: rgba(90, 162, 240, 0.07); --ok: #5bc48e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background-color: var(--bg);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+  color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.6;
+}
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+.wrap { width: min(1120px, 100%); margin-inline: auto; padding-left: var(--gx); padding-right: var(--gr); }
+h1, h2, h3 { text-wrap: balance; letter-spacing: -0.02em; line-height: 1.15; }
+h1 { font-size: clamp(34px, 5.4vw, 58px); font-weight: 700; }
+h2 { font-size: clamp(26px, 3.4vw, 36px); font-weight: 650; }
+h3 { font-size: 19px; font-weight: 600; letter-spacing: -0.01em; }
+.lead { font-size: clamp(17px, 1.6vw, 20px); color: var(--muted); max-width: 60ch; }
+.mono { font-family: var(--mono); }
+
+/* fejléc */
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; padding-block: 12px; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+.bar .in { display: flex; align-items: center; justify-content: space-between; gap: 16px; background: color-mix(in srgb, var(--card) 92%, transparent); backdrop-filter: blur(8px); border: 1px solid var(--line); border-radius: 16px; padding: 10px 12px 10px 18px; }
+.logo { font-weight: 700; font-size: 18px; letter-spacing: -0.01em; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+.logo i { width: 22px; height: 22px; border-radius: 7px; background: var(--accent); display: block; position: relative; }
+.logo i::after { content: ""; position: absolute; inset: 6px; border-radius: 3px; background: var(--accent-ink); }
+.links { display: none; gap: 4px; }
+.links a { text-decoration: none; padding: 8px 14px; border-radius: 10px; font-size: 15px; color: var(--muted); }
+.links a:hover { background: var(--accent-soft); color: var(--accent); }
+@media (min-width: 860px) { .links { display: flex; } }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; font-weight: 600; font-size: 15px; padding: 12px 20px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); }
+.btn:hover { border-color: var(--accent); }
+.btn.main { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn.main:hover { filter: brightness(1.08); }
+
+/* hero */
+.hero { padding-block: 56px 40px; display: grid; gap: 40px; grid-template-columns: minmax(0, 1fr); align-items: center; }
+@media (min-width: 960px) { .hero { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); padding-block: 88px 64px; } }
+.hero .txt { display: flex; flex-direction: column; gap: 22px; align-items: flex-start; }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 22px; color: var(--muted); font-size: 14px; margin-top: 6px; }
+.facts span::before { content: "✓"; color: var(--ok); font-weight: 700; margin-right: 8px; }
+
+/* minta ablak */
+.win { background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; box-shadow: 0 20px 50px -24px rgba(15, 40, 70, 0.28); min-width: 0; }
+.win .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--line); font-size: 14px; }
+.win .top b { font-weight: 600; }
+.win .top span { color: var(--muted); font-family: var(--mono); font-size: 12px; }
+.win .body { padding: 18px; display: grid; gap: 16px; }
+.kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.kpi { background: var(--bg); border-radius: 12px; padding: 10px 12px; }
+.kpi span { display: block; font-size: 12px; color: var(--muted); }
+.kpi b { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.kpi.w b { color: #b45f06; }
+:root[data-theme="dark"] .kpi.w b { color: #f2a93f; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .kpi.w b { color: #f2a93f; } }
+.rackgrid { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 5px; }
+.rackgrid i { aspect-ratio: 1.25; border-radius: 6px; background: var(--accent-soft); display: block; }
+.rackgrid i.e { background: var(--bg); border: 1px solid var(--line); }
+.rackgrid i.s { background: var(--accent); }
+.win .cap { font-size: 13px; color: var(--muted); }
+
+/* szekciók */
+section { padding-block: 56px; }
+.head { display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: clamp(22px, 4vw, 40px); }
+.grid2 { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 760px) { .grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.item { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.item p { color: var(--muted); }
+.item ul { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--muted); margin-top: 4px; }
+.item li::before { content: "–"; margin-right: 8px; color: var(--accent); }
+
+.steps { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); counter-reset: s; }
+@media (min-width: 860px) { .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.step { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+.step .n { font-family: var(--mono); font-size: 13px; color: var(--accent); }
+.step p { color: var(--muted); }
+
+.honest { background: var(--accent); color: var(--accent-ink); border-radius: 28px; padding: clamp(26px, 5vw, 56px); display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .honest { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); align-items: center; } }
+.honest h2 { color: inherit; }
+.honest p { opacity: 0.92; max-width: 56ch; }
+.honest .txt { display: flex; flex-direction: column; gap: 16px; }
+.split { display: grid; gap: 10px; }
+.split div { background: color-mix(in srgb, var(--accent-ink) 14%, transparent); border-radius: 16px; padding: 16px 18px; }
+.split b { display: block; font-weight: 600; margin-bottom: 2px; }
+.split span { font-size: 14px; opacity: 0.9; }
+
+.ex { display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); align-items: center; }
+@media (min-width: 900px) { .ex { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.ex .txt { display: flex; flex-direction: column; gap: 14px; }
+.ex ul { display: flex; flex-direction: column; gap: 8px; }
+.ex li { display: flex; gap: 10px; }
+.ex li::before { content: "✓"; color: var(--ok); font-weight: 700; }
+
+.need { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 760px) { .need { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.need div { background: var(--bg); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+.need b { display: block; font-weight: 600; margin-bottom: 4px; }
+.need span { font-size: 14px; color: var(--muted); }
+
+.faq { display: grid; gap: 10px; }
+.faq details { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 0 20px; }
+.faq summary { cursor: pointer; padding: 18px 0; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-family: var(--mono); color: var(--accent); font-size: 20px; line-height: 1; }
+.faq details[open] summary::after { content: "–"; }
+.faq details p { color: var(--muted); padding-bottom: 18px; max-width: 70ch; }
+
+.contact { display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); align-items: center; }
+@media (min-width: 860px) { .contact { grid-template-columns: minmax(0, 1fr) auto; } }
+.mail { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.mail code { font-family: var(--mono); font-size: 15px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; overflow-wrap: anywhere; user-select: all; }
+footer { padding-block: 32px 48px; color: var(--muted); font-size: 14px; }
+footer .in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+</style>
+
+<header class="bar">
+  <div class="wrap">
+    <div class="in">
+      <a class="logo" href="#top"><i></i>Cégnév</a>
+      <nav class="links" aria-label="Menü">
+        <a href="#mit">Mit építünk</a>
+        <a href="#menet">Hogyan dolgozunk</a>
+        <a href="#miert">Miért olcsóbb</a>
+        <a href="#gyik">Kérdések</a>
+      </nav>
+      <a class="btn main" href="#kapcsolat">Árajánlat</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <div class="hero">
+      <div class="txt">
+        <h1>Olyan rendszer a vállalkozásodnak, amit tényleg használni fognak.</h1>
+        <p class="lead">Leltár, ügyfél-adatbázis, rendelések, riportok. Egyedi program a ti folyamataitokra, magyarul, fix áron. Nem kell hozzá IT-csapat, és nem kell hónapokig egyeztetni.</p>
+        <div class="cta">
+          <a class="btn main" href="#kapcsolat">Kérek árajánlatot</a>
+          <a class="btn" href="#pelda">Példa a gyakorlatból</a>
+        </div>
+        <div class="facts">
+          <span>Az adat a tiétek marad</span>
+          <span>Fix ár a munka előtt</span>
+          <span>Magyar nyelvű felület</span>
+        </div>
+      </div>
+
+      <div class="win" aria-label="Minta: raktárrendszer képernyője">
+        <div class="top"><b>Raktár · R-3 szekrénysor</b><span>9 × 6</span></div>
+        <div class="body">
+          <div class="kpis">
+            <div class="kpi"><span>Tárolóhely</span><b>54</b></div>
+            <div class="kpi"><span>Szabad</span><b>11</b></div>
+            <div class="kpi w"><span>Ellenőrizendő</span><b>2</b></div>
+          </div>
+          <div class="rackgrid" id="rg" aria-hidden="true"></div>
+          <p class="cap">Minden tárolóhelynek saját azonosítója és QR-kódja van, telefonról olvasható.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="mit">
+    <div class="wrap">
+      <div class="head">
+        <h2>Amit építünk</h2>
+        <p class="lead">Kisvállalkozások mindennapi nyilvántartásai, egy helyen, átláthatóan.</p>
+      </div>
+      <div class="grid2">
+        <div class="item">
+          <h3>Leltár és raktár</h3>
+          <p>Mi hol van, mennyi van belőle, mikor kell utánrendelni.</p>
+          <ul><li>Tárolóhelyek QR-kóddal</li><li>Bevét, kivét, áthelyezés</li><li>Webshop-készlettel összevetve</li></ul>
+        </div>
+        <div class="item">
+          <h3>Ügyfél-adatbázis (CRM)</h3>
+          <p>Ki az ügyfél, mit kért, mikor kell visszahívni.</p>
+          <ul><li>Kapcsolattartók és előzmények</li><li>Ajánlatok állapota</li><li>Emlékeztetők a következő lépésre</li></ul>
+        </div>
+        <div class="item">
+          <h3>Rendelések és ajánlatok</h3>
+          <p>A megrendeléstől a teljesítésig, hibák nélkül.</p>
+          <ul><li>Kiszedési és összeszerelési listák</li><li>Állapotkövetés</li><li>Export a számlázóprogramhoz</li></ul>
+        </div>
+        <div class="item">
+          <h3>Bármi, ami ma Excelben él</h3>
+          <p>Eszköznyilvántartás, szerződések, jelenlét, szervizlap. Ha táblázatban van, rendszerré tehető.</p>
+          <ul><li>Több felhasználó, jogosultságokkal</li><li>Riportok és exportok</li><li>Telefonról is használható</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="menet">
+    <div class="wrap">
+      <div class="head">
+        <h2>Hogyan dolgozunk</h2>
+        <p class="lead">Rövid egyeztetés, gyors első változat, közös finomítás.</p>
+      </div>
+      <ol class="steps">
+        <li class="step"><span class="n">1. lépés</span><h3>Beszélgetünk</h3><p>Elmondod, hogyan megy ma a munka. Mi kérdezünk, te nem töltesz ki kérdőívet. Utána leírjuk, mit fogunk építeni és mennyiért.</p></li>
+        <li class="step"><span class="n">2. lépés</span><h3>Megkapod az első változatot</h3><p>Működő rendszert látsz, nem prezentációt. Kipróbálod a saját adataiddal, mi a megjegyzéseid alapján javítunk.</p></li>
+        <li class="step"><span class="n">3. lépés</span><h3>Használjátok, mi mellette vagyunk</h3><p>Betanítjuk a csapatot, és ha változik a folyamat, a rendszert is igazítjuk hozzá.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="miert">
+    <div class="wrap">
+      <div class="honest">
+        <div class="txt">
+          <h2>Használunk mesterséges intelligenciát, és ezért vagyunk gyorsabbak és olcsóbbak.</h2>
+          <p>Nem titkoljuk, hogy az AI a mindennapi eszközünk. Ettől a munka egy része napok alatt megvan, ami máshol hetekig tart, és ezt az árban is látod.</p>
+          <p>A tervezés, az ellenőrzés és a felelősség viszont emberé. Minden rendszert mi tervezünk meg, mi teszteljük, és mi állunk mögötte.</p>
+        </div>
+        <div class="split">
+          <div><b>Az eszköz gyorsítja</b><span>a kódolást, a dokumentálást, a tesztelést.</span></div>
+          <div><b>A szakértelem dönt</b><span>arról, mit érdemes építeni, és hogyan marad biztonságos és karbantartható.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pelda">
+    <div class="wrap">
+      <div class="panel ex">
+        <div class="txt">
+          <h2>Példa: faipari webshop raktára</h2>
+          <p class="lead">Egy veszprémi kereskedés szekrénysorokban tárolt készletét követi így a csapat.</p>
+          <ul>
+            <li>Szekrénysor kiválasztása felülnézeti térképről</li>
+            <li>Tárolóhelyenként telítettség, darabszám, becsült súly</li>
+            <li>Termékre kattintva látszik, hol van még belőle és mennyi összesen</li>
+            <li>Rendelés alapján útvonal szerinti kiszedési lista</li>
+          </ul>
+        </div>
+        <div class="win" aria-hidden="true">
+          <div class="top"><b>S-3-95</b><span>R-3 · 9. oszlop · 5. sor</span></div>
+          <div class="body">
+            <div class="kpis">
+              <div class="kpi"><span>Telítettség</span><b>78%</b></div>
+              <div class="kpi"><span>Áruk</span><b>22 db</b></div>
+              <div class="kpi"><span>Súly</span><b>≈ 20 kg</b></div>
+            </div>
+            <div class="rackgrid" id="rg2"></div>
+            <p class="cap">Egy termék elhelyezkedése a sorban: a kiemelt négyzetekben van készlet.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="head">
+        <h2>Az induláshoz három dolog elég</h2>
+        <p class="lead">Nem kérünk hosszú előkészítést. A többit menet közben megbeszéljük.</p>
+      </div>
+      <div class="need">
+        <div><b>Mit nyilvántartasz ma?</b><span>Elég egy pár soros leírás, vagy a mostani Excel.</span></div>
+        <div><b>Kik fogják használni?</b><span>Hány ember, és ki mit láthat.</span></div>
+        <div><b>Mi a legnagyobb bosszúság?</b><span>Innen indulunk, mert itt térül meg leghamarabb.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gyik">
+    <div class="wrap">
+      <div class="head"><h2>Gyakori kérdések</h2></div>
+      <div class="faq">
+        <details><summary>Mennyibe kerül?</summary><p>Az árat a munka megkezdése előtt, írásban rögzítjük. Ha menet közben bővül a feladat, azt előre megbeszéljük, nem a számlán derül ki.</p></details>
+        <details><summary>Kié az adat és a rendszer?</summary><p>Az adat a tiétek, bármikor kiexportálható. A rendszer használatáról és tulajdonjogáról az ajánlatban pontosan megállapodunk.</p></details>
+        <details><summary>Mi van, ha később változik a működésünk?</summary><p>A rendszert úgy építjük, hogy könnyen módosítható legyen. Új mező, új riport, új szerepkör rövid idő alatt megvan.</p></details>
+        <details><summary>Össze tudjátok kötni a meglévő programjainkkal?</summary><p>A legtöbb webshop- és számlázóprogrammal CSV-n keresztül egyszerűen megy. Élő összekötés is lehetséges, ezt az első egyeztetésen megnézzük.</p></details>
+        <details><summary>Biztonságban van az adatunk?</summary><p>Jogosultságokkal szabályozzuk, ki mit láthat és módosíthat, és csak azt tároljuk, amire tényleg szükség van. Ügyféladatoknál a GDPR szempontjait is figyelembe vesszük.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="kapcsolat">
+    <div class="wrap">
+      <div class="panel contact">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <h2>Írj pár sort arról, mit szeretnél</h2>
+          <p class="lead">Egy munkanapon belül válaszolunk, és megmondjuk, hogyan érdemes elindulni.</p>
+        </div>
+        <div class="mail">
+          <code id="addr">kapcsolat@cegneved.hu</code>
+          <button type="button" class="btn" id="cp">Másolás</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><div class="in"><span>© Cégnév</span><span>Egyedi üzleti rendszerek magyar vállalkozásoknak</span></div></div>
+</footer>
+
+<script>
+(function () {
+  function fill(id, set) {
+    var el = document.getElementById(id); if (!el) return; var h = "";
+    for (var i = 0; i < 54; i++) { var c = set ? (set.indexOf(i) >= 0 ? "s" : "") : (i % 11 === 4 ? "e" : ""); h += "<i" + (c ? ' class="' + c + '"' : "") + "></i>"; }
+    el.innerHTML = h;
+  }
+  fill("rg"); fill("rg2", [3, 4, 13, 22, 23, 31, 40, 49]);
+  var b = document.getElementById("cp");
+  b.addEventListener("click", function () {
+    var t = document.getElementById("addr").textContent;
+    function sel() { var r = document.createRange(); r.selectNodeContents(document.getElementById("addr")); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    try { navigator.clipboard.writeText(t).then(function () { b.textContent = "Másolva"; }, function () { sel(); b.textContent = "Jelöld ki és másold"; }); }
+    catch (e) { sel(); b.textContent = "Jelöld ki és másold"; }
+    setTimeout(function () { b.textContent = "Másolás"; }, 2000);
+  });
+})();
+</script>
+
+</body></html>
